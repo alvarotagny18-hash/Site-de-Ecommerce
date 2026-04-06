@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AF KICKS — Air Force 1 Blanc | Afrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --white:#FFFFFF;
+  --cream:#F8F7F3;
+  --offwhite:#F2F1EB;
+  --blue:#1A4FD6;
+  --blue-light:#4A72FF;
+  --blue-pale:#EBF0FF;
+  --blue-dark:#0D2F8A;
+  --text:#0F0F14;
+  --text-mid:#4A4A5A;
+  --text-soft:#9090A0;
+  --border:#E4E3DB;
+  --shadow:rgba(26,79,214,0.12);
+  --accent:#FF5722;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.93);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:68px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.9rem;letter-spacing:3px;
+  color:var(--text);text-decoration:none;
+}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.9rem;font-weight:500;color:var(--text-mid);transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.whatsapp-btn{
+  display:flex;align-items:center;gap:0.4rem;
+  background:#25D366;color:#fff;
+  padding:0.45rem 1.1rem;border-radius:50px;
+  font-size:0.82rem;font-weight:700;text-decoration:none;
+  transition:opacity .2s;
+}
+.whatsapp-btn:hover{opacity:0.88}
+.cart-btn{
+  background:var(--blue);color:#fff;
+  border:none;cursor:pointer;
+  padding:0.5rem 1.2rem;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:700;
+  display:flex;align-items:center;gap:0.5rem;
+  transition:background .2s,transform .15s;
+}
+.cart-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.cart-count{
+  background:var(--accent);color:#fff;
+  border-radius:50%;width:18px;height:18px;
+  font-size:0.68rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+
+/* HERO */
+.hero{
+  min-height:90vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+  padding:3rem 6% 3rem;
+  background:#fff;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(26,79,214,0.05) 0%,transparent 70%);
+  right:-10%;top:-20%;border-radius:50%;pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--blue-pale);color:var(--blue);
+  border:1px solid rgba(26,79,214,0.18);
+  padding:0.35rem 1rem;border-radius:50px;
+  font-size:0.75rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{
+  content:'';width:8px;height:8px;
+  background:#22CC66;border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.8rem,7vw,6.5rem);
+  line-height:0.9;letter-spacing:1px;
+  color:var(--text);
+}
+.hero-title .blue{color:var(--blue);display:block}
+.hero-sub{
+  margin-top:1.5rem;font-size:1.05rem;
+  color:var(--text-mid);line-height:1.7;max-width:480px;
+}
+.hero-cta{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--blue);color:#fff;
+  padding:0.9rem 2.2rem;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-size:0.97rem;font-weight:700;
+  border:none;cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .2s;
+}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 10px 28px var(--shadow)}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  padding:0.9rem 2.2rem;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-size:0.97rem;font-weight:600;
+  border:1.5px solid var(--border);cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale)}
+.hero-trust{
+  display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap;
+}
+.trust-item{display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--text-mid)}
+.trust-icon{font-size:1rem}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-img-bg{
+  width:min(500px,90%);height:min(500px,90%);
+  background:linear-gradient(135deg,var(--blue-pale) 0%,#D9E8FF 100%);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.hero-shoe{
+  width:115%;
+  filter:drop-shadow(0 24px 48px rgba(26,79,214,0.2));
+  transform:rotate(-12deg);
+}
+.floating-card{
+  position:absolute;
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:0.6rem 1rem;
+  display:flex;align-items:center;gap:0.6rem;
+  box-shadow:0 4px 16px rgba(0,0,0,0.07);
+  font-size:0.8rem;font-weight:600;
+  white-space:nowrap;
+}
+.floating-card.f1{top:8%;left:-8%}
+.floating-card.f2{bottom:18%;right:-8%}
+.fc-dot{width:9px;height:9px;border-radius:50%;background:#22CC66}
+.fc-stars{color:#FFB800;letter-spacing:1px}
+
+/* SECTION */
+section{padding:5rem 6%}
+.section-label{font-size:0.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:1px;line-height:1;color:var(--text)}
+
+/* FILTER */
+.filters{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-pill{
+  padding:0.4rem 1.1rem;border-radius:50px;
+  border:1.5px solid var(--border);background:#fff;
+  font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;
+  color:var(--text-mid);cursor:pointer;transition:all .2s;
+}
+.filter-pill:hover,.filter-pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* PRODUCTS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.6rem}
+
+.card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.card:hover{transform:translateY(-7px);box-shadow:0 20px 50px var(--shadow)}
+.card-img{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#EEF3FF 0%,#F5F8FF 100%);
+  padding:1.8rem 1.5rem 1rem;
+  display:flex;align-items:center;justify-content:center;
+  height:220px;
+}
+.card-img img{
+  width:100%;height:100%;object-fit:contain;
+  transition:transform .35s;
+  filter:drop-shadow(0 6px 18px rgba(26,79,214,0.14));
+}
+.card:hover .card-img img{transform:scale(1.07) rotate(-4deg)}
+.card-pill{
+  position:absolute;top:12px;left:12px;
+  padding:0.22rem 0.7rem;border-radius:50px;
+  font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;
+}
+.pill-new{background:var(--blue);color:#fff}
+.pill-promo{background:var(--accent);color:#fff}
+.pill-best{background:#FFB800;color:#fff}
+.card-body{padding:1.2rem}
+.card-name{font-weight:700;font-size:1rem;margin-bottom:0.15rem}
+.card-sub{font-size:0.8rem;color:var(--text-soft);margin-bottom:0.8rem}
+.sizes-row{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:1rem}
+.sz{
+  padding:0.2rem 0.55rem;border:1px solid var(--border);
+  border-radius:6px;font-size:0.73rem;font-weight:500;
+  color:var(--text-mid);cursor:pointer;transition:all .15s;
+}
+.sz:hover{border-color:var(--blue);color:var(--blue)}
+.sz.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.price-wrap{}
+.price{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;color:var(--blue);letter-spacing:0.5px}
+.old-price{font-size:0.78rem;color:var(--text-soft);text-decoration:line-through}
+.add-btn{
+  background:var(--blue);color:#fff;border:none;cursor:pointer;
+  width:40px;height:40px;border-radius:50%;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s;flex-shrink:0;
+}
+.add-btn:hover{background:var(--blue-dark);transform:scale(1.1)}
+
+/* PROMO BAND */
+.promo-band{
+  background:linear-gradient(120deg,var(--blue) 0%,var(--blue-dark) 100%);
+  border-radius:24px;padding:3.5rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;
+}
+.promo-band::after{
+  content:'';position:absolute;
+  width:320px;height:320px;
+  border:55px solid rgba(255,255,255,0.06);border-radius:50%;
+  right:-60px;top:-60px;pointer-events:none;
+}
+.promo-label{background:var(--accent);color:#fff;display:inline-block;
+  padding:0.28rem 0.8rem;border-radius:50px;font-size:0.72rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem}
+.promo-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:#fff;line-height:1;letter-spacing:1px}
+.promo-sub{color:rgba(255,255,255,0.72);font-size:0.93rem;margin-top:0.5rem}
+.promo-code{
+  display:inline-block;margin-top:0.7rem;
+  background:rgba(255,255,255,0.15);color:#fff;
+  border:1px dashed rgba(255,255,255,0.4);
+  padding:0.3rem 1rem;border-radius:6px;
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;
+}
+.btn-white{
+  background:#fff;color:var(--blue);
+  padding:0.85rem 2rem;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:700;
+  border:none;cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .2s;white-space:nowrap;
+}
+.btn-white:hover{background:var(--blue-pale)}
+
+/* FEATURES */
+.feats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.3rem}
+.feat{
+  background:#fff;border:1px solid var(--border);
+  border-radius:18px;padding:1.8rem 1.5rem;text-align:center;
+}
+.feat-icon{font-size:2rem;margin-bottom:1rem}
+.feat-title{font-weight:700;font-size:0.97rem;margin-bottom:0.35rem}
+.feat-desc{font-size:0.82rem;color:var(--text-mid);line-height:1.55}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;margin-top:2rem}
+.testi{
+  background:#fff;border:1px solid var(--border);
+  border-radius:18px;padding:1.6rem;
+}
+.stars{color:#FFB800;font-size:0.9rem;margin-bottom:0.7rem}
+.testi-txt{font-size:0.9rem;color:var(--text-mid);line-height:1.65;font-style:italic;margin-bottom:1.1rem}
+.author{display:flex;align-items:center;gap:0.7rem}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--blue-pale);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.95rem;color:var(--blue);
+}
+.author-name{font-weight:700;font-size:0.88rem}
+.author-city{font-size:0.75rem;color:var(--text-soft)}
+
+/* HOW TO ORDER */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.step-num{
+  width:50px;height:50px;border-radius:50%;
+  background:var(--blue);color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:1.5rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-title{font-weight:700;font-size:0.95rem}
+.step-desc{font-size:0.82rem;color:var(--text-mid);line-height:1.5}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,0.65);padding:4rem 6% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;letter-spacing:3px;margin-bottom:0.7rem}
+.footer-logo span{color:var(--blue-light)}
+.footer-desc{font-size:0.85rem;line-height:1.7;max-width:260px}
+.footer-col h4{color:#fff;font-size:0.9rem;font-weight:700;margin-bottom:0.9rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:0.55rem}
+.footer-col ul li a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:0.85rem;transition:color .2s}
+.footer-col ul li a:hover{color:var(--blue-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem}
+.footer-bottom a{color:var(--blue-light);text-decoration:none}
+
+/* CART */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;backdrop-filter:blur(5px)}
+.overlay.on{display:block}
+.drawer{
+  position:fixed;top:0;right:-440px;width:min(440px,100vw);
+  height:100vh;background:#fff;z-index:201;
+  padding:2rem;overflow-y:auto;
+  transition:right .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.drawer.on{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.drawer-head h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:1px}
+.close-btn{
+  background:var(--offwhite);border:none;cursor:pointer;
+  width:36px;height:36px;border-radius:50%;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text);transition:background .15s;
+}
+.close-btn:hover{background:var(--border)}
+.cart-list{flex:1}
+.ci{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border)}
+.ci-img{
+  width:68px;height:52px;background:var(--blue-pale);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex-shrink:0;
+}
+.ci-img img{width:100%;height:100%;object-fit:contain}
+.ci-info{flex:1}
+.ci-name{font-weight:700;font-size:0.9rem}
+.ci-sub{font-size:0.76rem;color:var(--text-soft)}
+.ci-price{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--blue)}
+.ci-remove{background:none;border:none;cursor:pointer;color:var(--text-soft);font-size:1rem;transition:color .15s}
+.ci-remove:hover{color:#e33}
+.cart-empty-msg{text-align:center;padding:3rem 1rem;color:var(--text-soft)}
+.cart-empty-msg div{font-size:3rem;margin-bottom:0.8rem}
+.cart-foot{margin-top:1.5rem}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:2px solid var(--text);font-weight:700;font-size:1rem;margin-bottom:1rem}
+.cart-total-price{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--blue)}
+.co-btn{
+  width:100%;background:var(--blue);color:#fff;border:none;cursor:pointer;
+  padding:1rem;border-radius:14px;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;
+  transition:background .2s;
+}
+.co-btn:hover{background:var(--blue-dark)}
+
+/* NOTIF */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--text);color:#fff;
+  padding:0.75rem 1.8rem;border-radius:50px;
+  font-size:0.88rem;font-weight:600;z-index:300;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  white-space:nowrap;max-width:90vw;text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:2.5rem}
+  .hero-sub{margin:1rem auto 0}
+  .hero-cta{justify-content:center}
+  .hero-trust{justify-content:center}
+  .hero-right{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav{padding:0 4%}
+  .nav-links,.whatsapp-btn{display:none}
+  section{padding:3.5rem 4%}
+  .footer-grid{grid-template-columns:1fr}
+  .promo-band{text-align:center;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#"><span>AF</span>KICKS</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#promos">Promos</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="whatsapp-btn" href="https://wa.me/237600000000" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L0 24l6.335-1.51A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.96 0-3.791-.527-5.367-1.449l-.385-.228-3.985.949.95-3.892-.249-.397A9.789 9.789 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+      WhatsApp
+    </a>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:2rem;padding-bottom:2rem">
+  <div>
+    <div class="hero-eyebrow">🌍 Livraison en Afrique</div>
+    <h1 class="hero-title">
+      Air Force 1<span class="blue">Triple White</span>
+    </h1>
+    <p class="hero-sub">La sneaker la plus iconique du monde, maintenant disponible en Afrique. Pure, blanche, intemporelle. Livraison à Yaoundé, Douala, Abidjan, Dakar et partout sur le continent.</p>
+    <div class="hero-cta">
+      <a href="#collection" class="btn-primary">Voir la collection</a>
+      <a href="#promos" class="btn-ghost">Offres en cours</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-item"><span class="trust-icon">✅</span> 100% Authentique</span>
+      <span class="trust-item"><span class="trust-icon">💳</span> Mobile Money</span>
+      <span class="trust-item"><span class="trust-icon">🚚</span> Livraison 48h</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg">
+      <img class="hero-shoe"
+        src="air-force-blanc.png"
+        alt="Nike Air Force 1 White"
+        onerror="this.src='https://i.imgur.com/2QJI6oL.png'"
+      />
+    </div>
+    <div class="floating-card f1"><span class="fc-dot"></span> En stock</div>
+    <div class="floating-card f2"><span class="fc-stars">★★★★★</span> 4.9 · 2 400+ avis</div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection" style="background:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+    <div>
+      <div class="section-label">Nos modèles</div>
+      <div class="section-title">Air Force 1 Blanc</div>
+    </div>
+  </div>
+  <div class="filters" id="filterBar">
+    <button class="filter-pill on" onclick="filter('all',this)">Tous</button>
+    <button class="filter-pill" onclick="filter('low',this)">Low</button>
+    <button class="filter-pill" onclick="filter('mid',this)">Mid</button>
+    <button class="filter-pill" onclick="filter('high',this)">High</button>
+    <button class="filter-pill" onclick="filter('promo',this)">Promos</button>
+    <button class="filter-pill" onclick="filter('femme',this)">Femme</button>
+  </div>
+  <div class="grid" id="productsGrid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="promos" style="padding-top:1rem">
+  <div class="promo-band">
+    <div>
+      <div class="promo-label">Offre limitée</div>
+      <div class="promo-title">Ramadan Sale<br>−30% sur tout</div>
+      <p class="promo-sub">Valable jusqu'au 30 Avril 2025</p>
+      <div class="promo-code">RAMADAN30</div>
+    </div>
+    <a href="#collection" class="btn-white">Profiter maintenant</a>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section style="background:#fff">
+  <div style="margin-bottom:2.5rem">
+    <div class="section-label">Simple comme bonjour</div>
+    <div class="section-title">Comment commander</div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Choisissez votre modèle</div>
+      <div class="step-desc">Parcourez notre catalogue et sélectionnez votre pointure préférée.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Ajoutez au panier</div>
+      <div class="step-desc">Confirmez votre sélection et passez à la commande en un clic.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">On vous contacte</div>
+      <div class="step-desc">Notre équipe vous appelle ou WhatsApp pour confirmer votre commande.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Livraison à domicile</div>
+      <div class="step-desc">Payez en FCFA (cash ou Mobile Money) à la réception de votre colis.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="background:var(--cream)">
+  <div style="margin-bottom:2rem">
+    <div class="section-label">Nos engagements</div>
+    <div class="section-title">Pourquoi AF KICKS</div>
+  </div>
+  <div class="feats-grid">
+    <div class="feat"><div class="feat-icon">👟</div><div class="feat-title">100% Authentique</div><div class="feat-desc">Chaque paire est certifiée Nike originale avec boîte et tag d'origine.</div></div>
+    <div class="feat"><div class="feat-icon">🚚</div><div class="feat-title">Livraison rapide</div><div class="feat-desc">24 à 72h dans les grandes villes. Suivi WhatsApp en temps réel.</div></div>
+    <div class="feat"><div class="feat-icon">💰</div><div class="feat-title">Paiement flexible</div><div class="feat-desc">Cash, Orange Money, MTN Mobile Money, Wave. À la livraison uniquement.</div></div>
+    <div class="feat"><div class="feat-icon">🔄</div><div class="feat-title">Échange 7 jours</div><div class="feat-desc">Mauvaise taille ? Échange gratuit sous 7 jours, sans poser de questions.</div></div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis" style="background:#fff">
+  <div style="margin-bottom:2rem">
+    <div class="section-label">Ce que disent nos clients</div>
+    <div class="section-title">Ils nous font confiance</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-txt">"Commande reçue en 2 jours à Douala. Les AF1 blanches sont parfaites, exactement comme sur les photos. La boîte Nike était intacte. Je recommande AF KICKS à 200% !"</p>
+      <div class="author"><div class="avatar">AM</div><div><div class="author-name">Melissa Tagny</div><div class="author-city">📍 Douala, Cameroun</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-txt">"Super service ! J'ai commandé sur WhatsApp, payé par Wave et reçu mes sneakers le lendemain à Dakar. Qualité impeccable, je suis conquise."</p>
+      <div class="author"><div class="avatar">FD</div><div><div class="author-name">Ezechiel</div><div class="author-city">📍 Dakar, Sénégal</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-txt">"J'ai pris les AF1 Mid blanches pour mon anniversaire. Livraison à Abidjan en 3 jours, paiement MTN sans souci. Très satisfait du rapport qualité/prix en FCFA."</p>
+      <div class="author"><div class="avatar">KE</div><div><div class="author-name">Kouassi Eric</div><div class="author-city">📍 Abidjan, Côte d'Ivoire</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><span>AF</span>KICKS</div>
+      <p class="footer-desc">Votre destination premium pour les Nike Air Force 1 en Afrique. Authenticité, style et service irréprochable.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none">📘</a>
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none">📸</a>
+        <a href="https://wa.me/237600000000" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#promos">Promotions</a></li>
+        <li><a href="#avis">Avis clients</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <ul>
+        <li><a href="#">Suivi commande</a></li>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Échanges & retours</a></li>
+        <li><a href="#">Guide des tailles</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/237600000000">💬 WhatsApp</a></li>
+        <li><a href="phone">📞 +237 678 06 78 00</a></li>
+        <li><a href="alvarotagny18@gmail.com">✉️ shoes@gmail.cm</a></li>
+        <li><a href="#">📍 Yaoundé · Douala</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AF KICKS — Tous droits réservés</span>
+    <span>Made with  in <a href="#">Africa </a></span>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Mon Panier</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-price" id="cartTotal"></span>
+    </div>
+    <button class="co-btn" onclick="checkout()">Commander maintenant 🛒</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"AF1 '07 Low",sub:"Triple White — L'original",price:55000,old:null,category:"low",badge:"best",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211c-edd7-4185-814e-78e8a31a5d5e/air-force-1-07-shoes-WrLlWX.png",
+    sizes:[38,39,40,41,42,43,44,45]},
+  {id:2,name:"AF1 '07 Mid",sub:"White/White — Mid collar",price:62000,old:75000,category:"mid",badge:"promo",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/3cc96a55-c5c6-4d5a-bfcc-cbf6fe7a6e49/air-force-1-mid-07-shoes-ZFMkXN.png",
+    sizes:[38,39,40,41,42,43,44]},
+  {id:3,name:"AF1 '07 High",sub:"White/White — Montante",price:67000,old:null,category:"high",badge:"nouveau",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/dd4ec80e-da9e-4e3b-a6e2-d9ccd0b8e5d3/air-force-1-high-07-shoes-lX8Z5Z.png",
+    sizes:[39,40,41,42,43,44,45]},
+  {id:4,name:"AF1 Shadow",sub:"White/Pure Platinum",price:69000,old:85000,category:"femme",badge:"promo",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/7fd34b94-64a4-43e1-b6a1-a48c16e8af9d/air-force-1-shadow-shoes-MsZLqw.png",
+    sizes:[36,37,38,39,40,41]},
+  {id:5,name:"AF1 React",sub:"White/White — Extra confort",price:73000,old:null,category:"low",badge:"nouveau",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/a1ba21da-5e55-43e7-bfdf-b0dc78fcc92a/air-force-1-react-shoes-JvGjBh.png",
+    sizes:[39,40,41,42,43,44,45]},
+  {id:6,name:"AF1 Flyknit",sub:"White/White — Mesh",price:79000,old:95000,category:"low",badge:"promo",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211c-edd7-4185-814e-78e8a31a5d5e/air-force-1-07-shoes-WrLlWX.png",
+    sizes:[38,39,40,41,42,43,44]},
+  {id:7,name:"AF1 Crater",sub:"Pale Ivory/White",price:65000,old:null,category:"low",badge:null,
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/3cc96a55-c5c6-4d5a-bfcc-cbf6fe7a6e49/air-force-1-mid-07-shoes-ZFMkXN.png",
+    sizes:[40,41,42,43,44,45]},
+  {id:8,name:"AF1 Sage Low",sub:"White/White — Plateforme",price:71000,old:82000,category:"femme",badge:"promo",
+    img:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/7fd34b94-64a4-43e1-b6a1-a48c16e8af9d/air-force-1-shadow-shoes-MsZLqw.png",
+    sizes:[36,37,38,39,40,41]},
+];
+
+let cart = [], sizes = {};
+
+const fmt = n => n.toLocaleString('fr-FR') + ' FCFA';
+
+function renderProducts(f='all') {
+  const list = f==='all' ? products : f==='promo' ? products.filter(p=>p.old) : products.filter(p=>p.category===f);
+  document.getElementById('productsGrid').innerHTML = list.map(p => `
+    <div class="card">
+      <div class="card-img">
+        ${p.badge==='nouveau'?'<span class="card-pill pill-new">Nouveau</span>':''}
+        ${p.badge==='promo'?'<span class="card-pill pill-promo">Promo</span>':''}
+        ${p.badge==='best'?'<span class="card-pill pill-best">⭐ Best-seller</span>':''}
+        <img src="${p.img}" alt="${p.name}"
+          onerror="this.src='https://via.placeholder.com/200x140?text=AF1'" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-sub">${p.sub}</div>
+        <div class="sizes-row" id="sz-${p.id}">
+          ${p.sizes.map(s=>`<span class="sz" onclick="pickSize(${p.id},${s},this)">${s}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+          <div class="price-wrap">
+            <div class="price">${fmt(p.price)}</div>
+            ${p.old?`<div class="old-price">${fmt(p.old)}</div>`:''}
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Ajouter au panier">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function pickSize(pid, s, el) {
+  document.querySelectorAll(`#sz-${pid} .sz`).forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  sizes[pid] = s;
+}
+
+function filter(f, btn) {
+  document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts(f);
+}
+
+function addToCart(pid) {
+  const p = products.find(x=>x.id===pid);
+  const sz = sizes[pid];
+  if (!sz) { toast('⚠️ Sélectionnez une pointure'); return; }
+  const ex = cart.find(i=>i.id===pid && i.size===sz);
+  if (ex) ex.qty++;
+  else cart.push({...p, size:sz, qty:1});
+  updateCart();
+  toast(`✅ ${p.name} (${sz}) ajouté !`);
+}
+
+function removeItem(i) { cart.splice(i,1); updateCart(); renderCart(); }
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  renderCart();
+}
+
+function renderCart() {
+  const el = document.getElementById('cartList');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-empty-msg"><div>👟</div><p>Votre panier est vide.</p></div>';
+    foot.style.display = 'none'; return;
+  }
+  el.innerHTML = cart.map((item,i)=>`
+    <div class="ci">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}" onerror="this.src=''" style="width:100%;height:100%;object-fit:contain"/></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-sub">Pointure ${item.size} · Qté ${item.qty}</div>
+      </div>
+      <div class="ci-price">${fmt(item.price*item.qty)}</div>
+      <button class="ci-remove" onclick="removeItem(${i})">🗑</button>
+    </div>`).join('');
+  document.getElementById('cartTotal').textContent = fmt(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  foot.style.display = 'block';
+}
+
+function openCart() {
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('drawer').classList.add('on');
+  renderCart();
+}
+function closeCart() {
+  document.getElementById('overlay').classList.remove('on');
+  document.getElementById('drawer').classList.remove('on');
+}
+function checkout() {
+  cart = []; updateCart(); closeCart();
+  toast('🎉 Commande confirmée ! Nous vous contactons sous peu.');
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 3200);
+}
+
+renderProducts();
+</script>
+</body>
+</html>
